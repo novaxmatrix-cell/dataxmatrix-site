@@ -30,11 +30,6 @@ const STORE_URL = { en: 'https://apps.microsoft.com/detail/9P5FQXQH4HF3', ar: 'h
 // («Iris School Installer.exe») that installs Iris from the Store and opens it. It carries no parameters, like STORE_URL.
 // The installer runs on Windows only: on other devices site.js points the same buttons to the Store page (STORE_URL).
 const DOWNLOAD_URL = 'https://get.microsoft.com/installer/download/9P5FQXQH4HF3';
-// Iris Exam (worksheets and tests for teachers): a separate Store app, one small «من نفس العائلة» card near the foot of the home page.
-const EXAM_STORE_URL = 'https://apps.microsoft.com/detail/9NDTGZDSTDF7';
-// THE SWITCH: false while Iris Exam awaits Store approval, so its Store button is a disabled «قريباً في Microsoft Store» label.
-// After approval, set it to true: {{EXAM_STORE_BTN}} becomes the real link to EXAM_STORE_URL.
-const EXAM_IN_STORE = true;
 // The NovaX Matrix YouTube channel (DataX Matrix is part of NovaX Matrix). No video is embedded on the site; this is a plain link.
 const YOUTUBE_URL = 'https://www.youtube.com/@NovaX-Matrix';
 
@@ -58,12 +53,11 @@ const STR = {
     privacy: 'Privacy policy',
     skip: 'Skip to content', navAria: 'Main menu', footerNavAria: 'Footer links', downloadBtn: 'Download Iris',
     themeAria: 'Toggle dark mode', menuAria: 'Menu', ogAlt: 'Iris logo – run your whole school in one program',
-    footerAbout: 'School management software for Palestinian schools. Daily work needs no internet, and the school’s data stays at the school.',
+    footerAbout: 'School management software for Palestinian schools. No constant internet connection needed. The school’s data stays at the school.',
     links: 'Links', contact: 'Contact us', whatsapp: 'WhatsApp', support: 'Technical support', tagline: 'For Palestinian schools',
     familyUrl: 'https://novaxmatrix.com/', family: 'DataX Matrix is part of NovaX Matrix',
     fonts: ['IBMPlexSans-Regular', 'IBMPlexSans-Bold'],
     storeAlt: 'Download from the Microsoft Store', storeLink: 'Iris on the Microsoft Store', youtubeLink: 'NovaX Matrix on YouTube',
-    examGet: 'Get it from Microsoft Store', examSoon: 'Coming soon to Microsoft Store',
     videoAria: 'Video: ', tocAria: 'Guide contents', watch: 'Play the video (on YouTube)', noVideo: 'Written steps, no video',
   },
   ar: {
@@ -73,12 +67,12 @@ const STR = {
     privacy: 'سياسة الخصوصية',
     skip: 'تخطَّ إلى المحتوى', navAria: 'القائمة الرئيسية', footerNavAria: 'روابط التذييل', downloadBtn: 'تنزيل Iris',
     themeAria: 'تبديل الوضع الليلي', menuAria: 'القائمة', ogAlt: 'شعار Iris – إدارة المدرسة كلها في برنامج واحد',
-    footerAbout: 'نظام إدارة مدرسية للمدارس الفلسطينية. العمل اليومي لا يحتاج إنترنت، وبيانات المدرسة تبقى في المدرسة.',
+    footerAbout: 'نظام إدارة مدرسية للمدارس الفلسطينية. لا يحتاج اتصالاً دائماً بالإنترنت. وبيانات المدرسة تبقى في المدرسة.',
     links: 'روابط', contact: 'تواصل معنا', whatsapp: 'واتساب', support: 'الدعم الفني', tagline: 'للمدارس الفلسطينية',
     familyUrl: 'https://novaxmatrix.com/ar/', family: '<bdi dir="ltr">DataX Matrix</bdi> جزء من <bdi dir="ltr">NovaX Matrix</bdi>',
     fonts: ['IBMPlexSansArabic-Regular', 'IBMPlexSansArabic-Bold'],
     storeAlt: 'التنزيل من Microsoft Store', storeLink: 'Iris على Microsoft Store',
-    examGet: 'نزّله من Microsoft Store', examSoon: 'قريباً في Microsoft Store', youtubeLink: 'قناة <bdi dir="ltr">NovaX Matrix</bdi> على YouTube',
+    youtubeLink: 'قناة <bdi dir="ltr">NovaX Matrix</bdi> على YouTube',
     videoAria: 'فيديو: ', tocAria: 'محتويات الدليل', watch: 'شغّل الفيديو (على YouTube)', noVideo: 'خطوات مكتوبة، بلا فيديو',
   },
 };
@@ -132,11 +126,6 @@ const lastInstaller = rel.releases[0] || fail('releases.json: keep the last inst
 const reqList = (lang) => pick(rel, 'requirements', lang)
   .map((x) => `<li>${lang === 'ar' ? esc(x).replace(/\d+(?:-bit| GB)\b/g, (m) => `<bdi dir="ltr">${m}</bdi>`) : esc(x)}</li>`).join('');
 
-// Iris Exam's Store button (see EXAM_IN_STORE), in its small card on the home page (teal, as the card sits in .exam).
-const examStoreBtn = (lang, cls) => (EXAM_IN_STORE
-  ? `<a class="btn ${cls}" href="${esc(EXAM_STORE_URL)}" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>${STR[lang].examGet}</a>`
-  : `<span class="btn ${cls} soon" aria-disabled="true"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>${STR[lang].examSoon}</span>`);
-
 // ---------- guide (data/guide.json → /guide/, /ar/guide/ and the Arabic chapter pages) ----------
 // Each chapter has a YouTube ID (`youtube`) or none (written steps only). `full` is the all-in-one video shown at the top of
 // the guide index. Thumbnails are local WebP files, src/assets/guide/thumbs/<id>.webp, so nothing loads from Google until the
@@ -179,8 +168,6 @@ function tokensFor(lang) {
     WA_DISPLAY: () => '<span class="ltr">+972 56 880 6666</span>',
     STORE_URL: () => esc(STORE_URL[lang]),
     DOWNLOAD_URL: () => esc(DOWNLOAD_URL),
-    // Iris Exam's Store button: the real link, or a disabled label until EXAM_IN_STORE is true.
-    EXAM_STORE_BTN: () => examStoreBtn(lang, 'bo'),
     YOUTUBE_URL: () => esc(YOUTUBE_URL),
     REQUIREMENTS: () => reqList(lang),
     GUIDE_TOC: () => guideToc(lang),

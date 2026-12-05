@@ -15,8 +15,6 @@
  /* brand: the logo blue, a little deeper and calmer */
  --p:#2050C0;--pd:#183F9E;--pl:#ECF1FC;--on-p:#fff;
  --a:#18AEE8;--on-a:#03192C;
- /* Iris Exam: its square and its section (teal) */
- --x:#0F766E;--xd:#0B5F58;--xl:#E7F4F2;--on-x:#fff;
  /* neutrals */
  --bg:#F7F8FA;--s:#fff;--s2:#F0F2F6;--b:#E2E6ED;--t:#111A2C;--m:#525E74;
  --warn:#B45309;--bad:#C2410C;--ok:#15803D;
@@ -31,7 +29,6 @@
  :root:not([data-theme="light"]){
   --p:#7EAAFF;--pd:#A6C4FF;--pl:#15233F;--on-p:#06142C;
   --a:#3CC8F5;--on-a:#03192C;
-  --x:#2DD4BF;--xd:#5EEAD4;--xl:#0D2826;--on-x:#042F2C;
   --bg:#0A0F1A;--s:#111827;--s2:#0E1522;--b:#222D40;--t:#E7ECF4;--m:#A0ACBF;
   --warn:#F59E0B;--bad:#FB923C;--ok:#4ADE80;
   --navy:#070C17;--navy2:#0F1B33;
@@ -47,7 +44,6 @@
 :root[data-theme="dark"]{
  --p:#7EAAFF;--pd:#A6C4FF;--pl:#15233F;--on-p:#06142C;
  --a:#3CC8F5;--on-a:#03192C;
- --x:#2DD4BF;--xd:#5EEAD4;--xl:#0D2826;--on-x:#042F2C;
  --bg:#0A0F1A;--s:#111827;--s2:#0E1522;--b:#222D40;--t:#E7ECF4;--m:#A0ACBF;
  --warn:#F59E0B;--bad:#FB923C;--ok:#4ADE80;
  --navy:#070C17;--navy2:#0F1B33;
@@ -131,15 +127,6 @@ svg.i.fwd{font-size:1.1em}
 .about{max-width:46em}
 .about h2{font-size:var(--fs-h2);margin-bottom:12px}
 .about p{font-size:var(--fs-lg);color:var(--m)}
-/* Home: Iris Exam, one small card from the same family (.exam turns it teal) */
-.exam{--p:var(--x);--pd:var(--xd);--pl:var(--xl);--on-p:var(--on-x)}
-.family{padding:0 0 72px}
-.family .kicker{color:var(--m)}
-.xcard{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 20px;align-items:center;max-width:860px;background:var(--s);border:1px solid var(--b);border-inline-start:4px solid var(--p);border-radius:var(--r-lg);padding:20px 24px;box-shadow:var(--sh-sm)}
-.xcard img{width:56px;height:56px;border-radius:50%}
-.xcard h2{font-size:var(--fs-lg);line-height:1.4;margin:0 0 2px}
-.xcard h2 span{font-weight:400;color:var(--m)}
-.xcard p{font-size:var(--fs-sm);color:var(--m)}
 
 /* The product, shown big: a real screenshot in a quiet frame */
 .frame{background:var(--s);border:1px solid var(--b);border-radius:var(--r-xl);padding:8px;box-shadow:var(--sh-lg)}
@@ -352,11 +339,6 @@ footer a:hover{color:#fff}
 .fcols li svg.i{color:#6FD6FA;font-size:18px}
 footer .brand{color:#fff;margin-bottom:10px}
 footer .brand img{width:36px;height:36px}
-/* A product not yet in the Store: the button's shape, clearly not clickable */
-.btn.soon{opacity:.7;cursor:default;box-shadow:none;border-style:dashed;border-color:currentColor}
-.btn.soon:hover{background:var(--on-p)}
-/* The filled (.bp) variant, in the hero card: keep the button's own colours and size over the generic .soon box */
-.btn.bp.soon,.btn.bp.soon:hover{background:var(--p);color:var(--on-p);padding:10px 22px;border-radius:var(--r)}
 .fbar{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 22px;font-size:var(--fs-xs);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fbar .mk{width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:5px}
 .xm{display:flex;justify-content:center;padding:0 0 22px}
@@ -403,10 +385,6 @@ html[lang="en"] body{line-height:1.6}
  .feats{grid-template-columns:1fr}
  .prices{padding:22px 20px}
  .prices .btn{flex:1 1 100%}
- .family{padding-bottom:56px}
- .xcard{grid-template-columns:48px minmax(0,1fr);padding:18px}
- .xcard img{width:48px;height:48px}
- .xcard .btn{grid-column:1/-1;margin-top:8px}
  .fcols{grid-template-columns:1fr;gap:28px}
  .fcols a{white-space:nowrap}
  .frame{padding:5px;border-radius:var(--r-lg)}
