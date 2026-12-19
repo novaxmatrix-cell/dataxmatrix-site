@@ -242,6 +242,7 @@ section.alt .step{background:var(--bg)}
 /* Pricing */
 .price{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;margin-top:36px}
 .price.one{grid-template-columns:minmax(0,560px);margin-top:28px}
+.price.three{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .pc{position:relative;border:1.5px solid var(--b);border-radius:var(--r-lg);padding:26px;background:var(--s);box-shadow:var(--sh-sm)}
 section.alt .pc{background:var(--bg)}
 section.alt .pc.best{background:var(--s)}

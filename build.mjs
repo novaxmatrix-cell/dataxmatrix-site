@@ -25,11 +25,8 @@ const PREFIX = { en: '', ar: '/ar' };
 // Iris is distributed only through the Microsoft Store. The direct installers are retired; data/releases.json keeps their history.
 // The Store URL carries no parameters (no locale hint, no tracking); the Store picks the visitor's language itself.
 const STORE_URL = { en: 'https://apps.microsoft.com/detail/9P5FQXQH4HF3', ar: 'https://apps.microsoft.com/detail/9P5FQXQH4HF3' };
-// Iris School download buttons: Microsoft's own Store web installer (what the badge at apps.microsoft.com/badge uses in its
-// "Direct" launch mode), as a plain link with no outside script. One click downloads a small Microsoft-signed installer
-// («Iris School Installer.exe») that installs Iris from the Store and opens it. It carries no parameters, like STORE_URL.
-// The installer runs on Windows only: on other devices site.js points the same buttons to the Store page (STORE_URL).
-const DOWNLOAD_URL = 'https://get.microsoft.com/installer/download/9P5FQXQH4HF3';
+// Every download button and link opens the Store listing (STORE_URL). Microsoft's small web installer link is no longer used
+// (decided 2026-12-19).
 // The NovaX Matrix YouTube channel (DataX Matrix is part of NovaX Matrix). No video is embedded on the site; this is a plain link.
 const YOUTUBE_URL = 'https://www.youtube.com/@NovaX-Matrix';
 
@@ -167,7 +164,6 @@ function tokensFor(lang) {
   const t = {
     WA_DISPLAY: () => '<span class="ltr">+972 56 880 6666</span>',
     STORE_URL: () => esc(STORE_URL[lang]),
-    DOWNLOAD_URL: () => esc(DOWNLOAD_URL),
     YOUTUBE_URL: () => esc(YOUTUBE_URL),
     REQUIREMENTS: () => reqList(lang),
     GUIDE_TOC: () => guideToc(lang),
@@ -268,7 +264,7 @@ for (const p of pages) {
     fontPreload: t.fonts.map((f) => `<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n'),
     alternates,
     langRedirect,
-    skip: t.skip, navAria: t.navAria, footerNavAria: t.footerNavAria, downloadBtn: t.downloadBtn, storeUrl: esc(STORE_URL[p.lang]), downloadUrl: esc(DOWNLOAD_URL),
+    skip: t.skip, navAria: t.navAria, footerNavAria: t.footerNavAria, downloadBtn: t.downloadBtn, storeUrl: esc(STORE_URL[p.lang]),
     storeLink: t.storeLink, youtubeUrl: esc(YOUTUBE_URL), youtubeLink: t.youtubeLink,
     themeAria: t.themeAria, menuAria: t.menuAria,
     footerAbout: t.footerAbout, links: t.links, contactHead: t.contact, whatsapp: t.whatsapp, support: t.support, tagline: t.tagline, familyUrl: t.familyUrl, family: t.family,
