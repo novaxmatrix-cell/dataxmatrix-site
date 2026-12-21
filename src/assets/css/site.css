@@ -16,7 +16,7 @@
  --p:#2050C0;--pd:#183F9E;--pl:#ECF1FC;--on-p:#fff;
  --a:#18AEE8;--on-a:#03192C;
  /* neutrals */
- --bg:#F7F8FA;--s:#fff;--s2:#F0F2F6;--b:#E2E6ED;--t:#111A2C;--m:#525E74;
+ --bg:#F2F7FF;--s:#fff;--s2:#F0F2F6;--b:#D5E0F2;--t:#111A2C;--m:#445169;
  --warn:#B45309;--bad:#C2410C;--ok:#15803D;
  --navy:#0B1427;--navy2:#13213F;--on-navy:#fff;--on-navy-m:#AEBBD1;
  --sh-sm:0 1px 2px rgba(17,26,44,.05),0 1px 3px rgba(17,26,44,.04);
@@ -27,30 +27,30 @@
 }
 @media (prefers-color-scheme:dark){
  :root:not([data-theme="light"]){
-  --p:#7EAAFF;--pd:#A6C4FF;--pl:#15233F;--on-p:#06142C;
+  --p:#8DB4FF;--pd:#A6C4FF;--pl:#2B4379;--on-p:#06142C;
   --a:#3CC8F5;--on-a:#03192C;
-  --bg:#0A0F1A;--s:#111827;--s2:#0E1522;--b:#222D40;--t:#E7ECF4;--m:#A0ACBF;
+  --bg:#14213F;--s:#203258;--s2:#1A2A4D;--b:#3A4F80;--t:#F5F8FE;--m:#C6D1E6;
   --warn:#F59E0B;--bad:#FB923C;--ok:#4ADE80;
-  --navy:#070C17;--navy2:#0F1B33;
+  --navy:#0C1730;--navy2:#16264A;
   --sh-sm:0 1px 2px rgba(0,0,0,.4);
   --shadow:0 1px 3px rgba(0,0,0,.35),0 12px 32px -12px rgba(0,0,0,.6);
   --sh-lg:0 2px 6px rgba(0,0,0,.35),0 32px 64px -24px rgba(0,0,0,.7);
-  --foot-bg:#060A13;--foot-t:#A0ACBF;
+  --foot-bg:#0E1830;--foot-t:#C6D1E6;
   color-scheme:dark;
  }
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .frame img{filter:brightness(.9)}}
 :root[data-theme="dark"] .frame img{filter:brightness(.9)}
 :root[data-theme="dark"]{
- --p:#7EAAFF;--pd:#A6C4FF;--pl:#15233F;--on-p:#06142C;
+ --p:#8DB4FF;--pd:#A6C4FF;--pl:#2B4379;--on-p:#06142C;
  --a:#3CC8F5;--on-a:#03192C;
- --bg:#0A0F1A;--s:#111827;--s2:#0E1522;--b:#222D40;--t:#E7ECF4;--m:#A0ACBF;
+ --bg:#14213F;--s:#203258;--s2:#1A2A4D;--b:#3A4F80;--t:#F5F8FE;--m:#C6D1E6;
  --warn:#F59E0B;--bad:#FB923C;--ok:#4ADE80;
- --navy:#070C17;--navy2:#0F1B33;
+ --navy:#0C1730;--navy2:#16264A;
  --sh-sm:0 1px 2px rgba(0,0,0,.4);
  --shadow:0 1px 3px rgba(0,0,0,.35),0 12px 32px -12px rgba(0,0,0,.6);
  --sh-lg:0 2px 6px rgba(0,0,0,.35),0 32px 64px -24px rgba(0,0,0,.7);
- --foot-bg:#060A13;--foot-t:#A0ACBF;
+ --foot-bg:#0E1830;--foot-t:#C6D1E6;
  color-scheme:dark;
 }
 
