@@ -115,8 +115,19 @@ html[lang="en"] .hero h1{line-height:1.1;letter-spacing:-.025em}
 .hero .lead{font-size:var(--fs-lg);color:var(--m);max-width:34em;margin-bottom:28px}
 html[lang="en"] .hero .lead{line-height:1.6}
 #features{padding-top:40px}
-.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.feats .card h3{line-height:1.5}
+/* Home: four main features, each with an image slot (.shot holds an <img>, or an icon and a «coming soon» label) */
+.mains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card.main{padding:0 0 24px;overflow:hidden}
+.card.main h3{font-size:var(--fs-lg);line-height:1.5;padding:0 24px}
+.card.main p{padding:0 24px}
+.shot{aspect-ratio:16/9;margin-bottom:20px;background:var(--pl);border-bottom:1px solid var(--b);color:var(--m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:var(--fs-sm)}
+.shot svg.i{font-size:40px;color:var(--p)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+/* Home: the other features, a light list */
+.more-feats{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;margin-top:40px}
+.more-feats li{padding:12px 0;border-bottom:1px solid var(--b)}
+.more-feats h3{font-size:var(--fs-md);line-height:1.5}
+.more-feats p{font-size:var(--fs-sm);line-height:1.6;color:var(--m)}
 /* Home: the price strip (the details are on the activation page) */
 .prices{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;background:var(--s);border:1.5px solid color-mix(in srgb,var(--p) 45%,var(--b));border-radius:var(--r-xl);padding:28px 32px;box-shadow:var(--shadow)}
 .prices h2{font-size:var(--fs-h2);color:var(--p);margin-bottom:4px}
@@ -364,7 +375,6 @@ html[lang="en"] body{line-height:1.6}
  .store{gap:22px}
  .perks{padding:20px 0 0;border-inline-start:0;border-top:1px solid var(--b)}
  .grid,.contact{grid-template-columns:1fr 1fr}
- .feats{grid-template-columns:1fr 1fr}
  .hero .wrap{grid-template-columns:1fr}
  .pillars{grid-template-columns:1fr 1fr}
  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
@@ -383,7 +393,12 @@ html[lang="en"] body{line-height:1.6}
  .hero .lead{font-size:1rem;line-height:1.65;margin-bottom:22px}
  html[lang="en"] .hero .lead{line-height:1.55}
  .hero .cta .btn{flex:1 1 100%}
- .feats{grid-template-columns:1fr}
+ .mains,.more-feats{grid-template-columns:minmax(0,1fr)}
+ .mains{gap:16px}
+ .card.main{padding-bottom:18px}
+ .card.main h3,.card.main p{padding-inline:18px}
+ .shot{margin-bottom:16px}
+ .more-feats{margin-top:24px}
  .prices{padding:22px 20px}
  .prices .btn{flex:1 1 100%}
  .fcols{grid-template-columns:1fr;gap:28px}
@@ -400,9 +415,9 @@ html[lang="en"] body{line-height:1.6}
  .final .btn{flex:1 1 100%}
  .toc ol{columns:1}
  .chap h2{font-size:20px}
- .grid .card,.feats .card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:18px}
- .grid .card .ic,.feats .card .ic{grid-row:span 2;width:44px;height:44px;margin:0;font-size:20px}
- .grid .card h3,.feats .card h3{margin-bottom:2px}
+ .grid .card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:18px}
+ .grid .card .ic{grid-row:span 2;width:44px;height:44px;margin:0;font-size:20px}
+ .grid .card h3{margin-bottom:2px}
  .trial .dl{flex:1 1 100%;align-items:stretch}
  .quote .btn{flex:1 1 100%}
  .store{padding:24px 20px}
