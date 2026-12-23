@@ -5,8 +5,7 @@
 //   <!--meta {"title": "...", "description": "...", "nav": "download"} -->
 // and may use {{TOKENS}} (see `tokens` below). The result is wrapped in src/layout.html.
 // In Arabic pages, root-relative links (href="/download/") are rewritten to /ar/… at build time.
-// Release info comes from data/releases.json (newest first), the video guide from data/guide.json (YouTube IDs; the old
-// self-hosted mp4/webp files under src/assets/guide/ are no longer referenced by any page).
+// Release info comes from data/releases.json (newest first), the video guide from data/guide.json (YouTube IDs).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -125,14 +124,14 @@ const reqList = (lang) => pick(rel, 'requirements', lang)
 
 // ---------- guide (data/guide.json → /guide/, /ar/guide/ and the Arabic chapter pages) ----------
 // Each chapter has a YouTube ID (`youtube`) or none (written steps only). `full` is the all-in-one video shown at the top of
-// the guide index. Thumbnails are local WebP files, src/assets/guide/thumbs/<id>.webp, so nothing loads from Google until the
+// the guide index. Title cards are local WebP files, src/assets/guide/cards/<id>-<lang>.webp (from design/guide-card.html), so nothing loads from Google until the
 // visitor presses play: the thumbnail is a plain link to YouTube, and site.js swaps in the youtube-nocookie.com player on click.
 const guideData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/guide.json'), 'utf8'));
 const guide = guideData.chapters;
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 function checkVideo(where, id) {
   if (!YT_ID.test(id)) fail(`${where}: bad YouTube ID "${id}"`);
-  if (!fs.existsSync(path.join(SRC, `assets/guide/thumbs/${id}.webp`))) fail(`${where}: assets/guide/thumbs/${id}.webp not found`);
+  for (const l of ['ar', 'en']) if (!fs.existsSync(path.join(SRC, `assets/guide/cards/${id}-${l}.webp`))) fail(`${where}: assets/guide/cards/${id}-${l}.webp not found`);
 }
 for (const k of ['youtube', 'title', 'intro', 'title_en', 'intro_en']) if (guideData.full?.[k] == null) fail(`guide.json: "full" is missing "${k}"`);
 checkVideo('guide full video', guideData.full.youtube);
@@ -142,7 +141,7 @@ for (const c of guide) {
 }
 // Click-to-load player: local thumbnail + play button, linking to the video on YouTube (that is all there is without JS).
 const ytPlayer = (id, title, lang, w = 640) => `<div class="vid yt" data-yt="${esc(id)}" data-title="${esc(title)}">
-   <a href="https://www.youtube.com/watch?v=${esc(id)}" rel="noopener"><img src="/assets/guide/thumbs/${esc(id)}.webp" width="${w}" height="${w * 9 / 16}" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="sr">${esc(STR[lang].watch)}: ${esc(title)}</span></a>
+   <a href="https://www.youtube.com/watch?v=${esc(id)}" rel="noopener"><img src="/assets/guide/cards/${esc(id)}-${lang}.webp" width="${w}" height="${w * 9 / 16}" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="sr">${esc(STR[lang].watch)}: ${esc(title)}</span></a>
   </div>`;
 const guideBody = (c, lang) => `<div class="chap-body${c.youtube ? '' : ' text'}">
   ${c.youtube ? ytPlayer(c.youtube, pick(c, 'title', lang), lang) : ''}

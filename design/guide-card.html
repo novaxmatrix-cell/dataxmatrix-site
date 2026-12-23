@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Source of the guide video cards, src/assets/guide/cards/<youtube id>-<ar|en>.webp (no screenshots, so no names).
+     Open with ?lang=ar&title=…&w=640 (w=960 for the full-guide video), set the window to w × w*9/16 and save as WebP.
+     The page draws its own play button over the middle of the card: keep the logo above it and the title below it. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(../src/assets/fonts/IBMPlexSansArabic-Bold.woff2)}
+@font-face{font-family:L;src:url(../src/assets/fonts/IBMPlexSans-Bold.woff2);unicode-range:U+0000-00FF,U+2013-2026}
+*{box-sizing:border-box;margin:0}
+body{width:100vw;height:100vh;overflow:hidden;position:relative;color:#fff;font-weight:700;background:linear-gradient(160deg,#1B3264 0%,#13213F 50%,#0B1427 100%)}
+.b{position:absolute;top:7%;left:0;right:0;display:flex;direction:ltr;align-items:center;justify-content:center;gap:1.6vw;font:700 5.6vw/1 L}
+.b img{width:9.6vw;height:9.6vw}
+.p{position:absolute;inset:0;margin:auto;width:8.4vw;height:8.4vw;border-radius:50%;background:#2050C0;display:flex;align-items:center;justify-content:center}
+.p svg{width:5vw;margin-inline-start:.4vw}
+h1{position:absolute;top:69%;bottom:3%;left:5%;right:5%;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;font-size:5.3vw;line-height:1.32}
+[lang=ar] h1{font-family:P}[lang=en] h1{font-family:L,P;font-size:5vw;line-height:1.2}
+</style></head><body><div class="b"><img src="iris-logo-986.png" alt="">Iris</div><div class="p"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div><h1><span></span></h1>
+<script>const q=new URLSearchParams(location.search);document.documentElement.lang=q.get('lang');document.documentElement.dir=q.get('lang')==='ar'?'rtl':'ltr';document.querySelector('h1 span').textContent=q.get('title')</script></body></html>
