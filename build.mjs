@@ -3,6 +3,7 @@
 // The site is bilingual. English pages live in src/pages/en/** and are served at the root;
 // Arabic pages live in src/pages/ar/** and are served under /ar/. Each page starts with a meta comment:
 //   <!--meta {"title": "...", "description": "...", "nav": "download"} -->
+// Optional "searchTitle": the full <title> and link-sharing title, used as written (otherwise: title + " – Iris").
 // and may use {{TOKENS}} (see `tokens` below). The result is wrapped in src/layout.html.
 // In Arabic pages, root-relative links (href="/download/") are rewritten to /ar/… at build time.
 // Release info comes from data/releases.json (newest first), the video guide from data/guide.json (YouTube IDs).
@@ -44,7 +45,7 @@ const REDIRECTS = {
 const STR = {
   en: {
     dir: 'ltr', ogLocale: 'en_US', ogImage: 'og-en.png', switchLabel: 'English',
-    homeTitle: 'DataX Matrix · Iris, school management software', titleSuffix: ' – Iris',
+    titleSuffix: ' – Iris',
     nav: { features: 'Features', activation: 'Activation & pricing', download: 'Download', guide: 'User guide', faq: 'FAQ', contact: 'Contact' },
     privacy: 'Privacy policy',
     skip: 'Skip to content', navAria: 'Main menu', footerNavAria: 'Footer links', downloadBtn: 'Download Iris',
@@ -58,7 +59,7 @@ const STR = {
   },
   ar: {
     dir: 'rtl', ogLocale: 'ar_AR', ogImage: 'og.png', switchLabel: 'العربية',
-    homeTitle: 'DataX Matrix · Iris – نظام إدارة المدرسة', titleSuffix: ' – Iris',
+    titleSuffix: ' – Iris',
     nav: { features: 'الميزات', activation: 'التفعيل والأسعار', download: 'التنزيل', guide: 'دليل الاستخدام', faq: 'الأسئلة الشائعة', contact: 'تواصل معنا' },
     privacy: 'سياسة الخصوصية',
     skip: 'تخطَّ إلى المحتوى', navAria: 'القائمة الرئيسية', footerNavAria: 'روابط التذييل', downloadBtn: 'تنزيل Iris',
@@ -242,7 +243,7 @@ for (const p of pages) {
   const vars = {
     lang: p.lang,
     dir: t.dir,
-    title: esc(p.meta.title === 'Iris' ? t.homeTitle : `${p.meta.title}${t.titleSuffix}`),
+    title: esc(p.meta.searchTitle ?? `${p.meta.title}${t.titleSuffix}`),
     description: esc(p.meta.description),
     canonical: SITE_URL + (is404 ? '/' : p.urlPath),
     siteUrl: SITE_URL,
