@@ -19,7 +19,7 @@ const DIST = path.join(ROOT, 'dist');
 
 const SITE_URL = 'https://dataxmatrix.com';
 const DOMAIN = 'dataxmatrix.com';
-const WHATSAPP = '972568806666';
+const WHATSAPP = '972569704260';
 const LANGS = ['en', 'ar'];
 const PREFIX = { en: '', ar: '/ar' };
 // Iris is distributed only through the Microsoft Store. The direct installers are retired; data/releases.json keeps their history.
@@ -162,7 +162,7 @@ const guideChapters = (lang) => guide.map((c, i) => `<div class="chap" id="${esc
 // ---------- tokens available in pages ----------
 function tokensFor(lang) {
   const t = {
-    WA_DISPLAY: () => '<span class="ltr">+972 56 880 6666</span>',
+    WA_DISPLAY: () => '<span class="ltr">+972 56 970 4260</span>',
     STORE_URL: () => esc(STORE_URL[lang]),
     YOUTUBE_URL: () => esc(YOUTUBE_URL),
     REQUIREMENTS: () => reqList(lang),
