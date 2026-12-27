@@ -19,6 +19,8 @@ const DIST = path.join(ROOT, 'dist');
 
 const SITE_URL = 'https://dataxmatrix.com';
 const DOMAIN = 'dataxmatrix.com';
+// The WhatsApp number of the whole site: country code + number, digits only. Change it here and nowhere else;
+// every link and every displayed number comes from it, and checkNumber() below fails the build on any other copy.
 const WHATSAPP = '972569704260';
 const LANGS = ['en', 'ar'];
 const PREFIX = { en: '', ar: '/ar' };
@@ -91,7 +93,8 @@ const WA_TEXT = {
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const WA_LINK = `https://wa.me/${WHATSAPP}`;
+const wa = (text) => `${WA_LINK}?text=${encodeURIComponent(text)}`;
 const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 const fmtDate = (iso) => { const [y, m, d] = iso.split('-'); return ltr(`${d}/${m}/${y}`); };
 // English text quoting the app's Arabic labels: the text inside «…» is isolated as right-to-left.
@@ -107,6 +110,39 @@ function walk(dir) {
 }
 
 function fail(msg) { console.error(`build failed: ${msg}`); process.exit(1); }
+
+// ---------- WhatsApp number ----------
+// Displayed with a plus: country code, then groups of 2, 3 and 4 digits.
+const waParts = WHATSAPP.match(/^(97[02])(5\d)(\d{3})(\d{4})$/) ?? fail('WHATSAPP must be 970 or 972, then 9 digits starting with 5 (digits only)');
+const WA_PHONE = `+${waParts.slice(1).join(' ')}`;
+
+// The number is written once, in WHATSAPP above. Fails on any other copy in the sources, however it is spaced or prefixed,
+// and on any other hard-coded WhatsApp link or +970/+972 mobile number (such as an old number left behind).
+(function checkNumber() {
+  const sep = '(?:[\\s().-]|&nbsp;|%20)*';
+  const digits = (s) => [...s].join(sep);
+  const patterns = [
+    `(?<![\\da-f])(?:(?:\\+|%2B|00)?${sep}97[02]${sep}|0${sep})?${digits(WHATSAPP.slice(3))}(?![\\da-f])`,
+    `(?<![\\da-f])(?:\\+|%2B|00)?97[02]${sep}5(?:${sep}\\d){8}(?![\\da-f])`,
+    'wa\\.me/(?:\\+|%2B)?\\d',
+    'whatsapp\\.com/send[^\\s"\']*phone=(?:\\+|%2B)?\\d',
+  ];
+  const re = new RegExp(patterns.join('|'), 'gi');
+  const isText = (f) => /\.(html|m?js|json|css|svg|xml|txt|md|ya?ml|py|webmanifest)$/.test(f);
+  const files = [
+    ...fs.readdirSync(ROOT, { withFileTypes: true }).filter((e) => e.isFile() && e.name !== 'CLAUDE.md').map((e) => path.join(ROOT, e.name)),
+    ...['src', 'data', 'design', 'tools', '.github'].map((d) => path.join(ROOT, d)).filter((d) => fs.existsSync(d)).flatMap(walk),
+  ].filter(isText);
+  const found = [];
+  for (const f of files) {
+    const name = path.relative(ROOT, f).replace(/\\/g, '/');
+    if (/^design\/(review|shots)\//.test(name)) continue; // local only, not in git
+    let s = fs.readFileSync(f, 'utf8').replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
+    if (name === 'build.mjs') s = s.replace(/^const WHATSAPP = '\d+';/m, '');
+    for (const m of s.matchAll(re)) found.push(`${name}: "${m[0].trim()}"`);
+  }
+  if (found.length) fail(`WhatsApp number written outside WHATSAPP in build.mjs (use the tokens instead):\n  ${found.join('\n  ')}`);
+})();
 
 // ---------- releases ----------
 const rel = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/releases.json'), 'utf8'));
@@ -162,7 +198,9 @@ const guideChapters = (lang) => guide.map((c, i) => `<div class="chap" id="${esc
 // ---------- tokens available in pages ----------
 function tokensFor(lang) {
   const t = {
-    WA_DISPLAY: () => '<span class="ltr">+972 56 970 4260</span>',
+    WA_DISPLAY: () => `<span class="ltr">${WA_PHONE}</span>`,
+    WA_PHONE: () => WA_PHONE,
+    WA_LINK: () => WA_LINK,
     STORE_URL: () => esc(STORE_URL[lang]),
     YOUTUBE_URL: () => esc(YOUTUBE_URL),
     REQUIREMENTS: () => reqList(lang),
@@ -255,7 +293,7 @@ for (const p of pages) {
     langRedirect,
     skip: t.skip, navAria: t.navAria, footerNavAria: t.footerNavAria, downloadBtn: t.downloadBtn, storeUrl: esc(STORE_URL[p.lang]),
     storeLink: t.storeLink, youtubeUrl: esc(YOUTUBE_URL), youtubeLink: t.youtubeLink,
-    themeAria: t.themeAria, menuAria: t.menuAria,
+    themeAria: t.themeAria, menuAria: t.menuAria, waLink: WA_LINK, waPhone: WA_PHONE,
     footerAbout: t.footerAbout, links: t.links, contactHead: t.contact, whatsapp: t.whatsapp, support: t.support, tagline: t.tagline, familyUrl: t.familyUrl, family: t.family,
     navDownload: t.nav.download, navGuide: t.nav.guide, navFaq: t.nav.faq, navActivation: t.nav.activation, navPrivacy: t.privacy,
     nav,
@@ -299,12 +337,11 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 }
 
 // /wa/ — forwards to the support WhatsApp (src/wa.html, standalone: no layout, noindex, not in the sitemap).
-// Its number is the NUMBER constant at the top of that file, copied here into the links that work without JavaScript.
+// Its number is WHATSAPP, like everywhere else.
 {
   const src = fs.readFileSync(path.join(SRC, 'wa.html'), 'utf8');
-  const number = src.match(/^var NUMBER = '(\d{8,15})';/m)?.[1] ?? fail('wa.html: NUMBER must be digits only');
   const mark = layout.match(/<symbol id="m-datax" (viewBox="[^"]+")>(.*?)<\/symbol>/s) ?? fail('layout.html: symbol m-datax not found');
-  const vars = { NUMBER: number, ASSET_VERSION: assetVersion, MARK: `<svg class="bm" ${mark[1]} aria-hidden="true">${mark[2]}</svg>` };
+  const vars = { NUMBER: WHATSAPP, ASSET_VERSION: assetVersion, MARK: `<svg class="bm" ${mark[1]} aria-hidden="true">${mark[2]}</svg>` };
   const html = src.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? fail(`wa.html: unknown token ${m}`));
   fs.mkdirSync(path.join(DIST, 'wa'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'wa/index.html'), html);
