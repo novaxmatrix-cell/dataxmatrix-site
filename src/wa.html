@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+// The support WhatsApp number (digits only). Change it here only: build.mjs copies it into the links below.
+var NUMBER = '972569704260';
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>واتساب – DataX Matrix</title>
+<noscript><meta http-equiv="refresh" content="0; url=https://wa.me/{{NUMBER}}"></noscript>
+<script>
+// /wa#text=<encoded message> → WhatsApp with the message filled in. The text only ever goes into the URL, never into the page.
+var text = new URLSearchParams(location.hash.slice(1)).get('text');
+var url = 'https://wa.me/' + NUMBER + (text ? '?text=' + encodeURIComponent(text) : '');
+try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
+<meta name="theme-color" content="#0A1428">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ASSET_VERSION}}">
+<style>
+.wa{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 16px;text-align:center}
+.wa h1{font-size:var(--fs-h2);line-height:1.5}
+</style>
+</head>
+<body>
+<main class="wa">
+ <a class="brand" href="/ar/">{{MARK}}DataX Matrix</a>
+ <h1>جارٍ فتح واتساب…</h1>
+ <a class="btn bp lg" id="open" href="https://wa.me/{{NUMBER}}">افتح واتساب</a>
+</main>
+<script>
+// Last, once the page is parsed: leaving earlier would stop the browser from showing it.
+document.getElementById('open').href = url;
+location.replace(url);
+</script>
+</body>
+</html>

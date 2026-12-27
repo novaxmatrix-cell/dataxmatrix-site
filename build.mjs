@@ -298,6 +298,18 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
   fs.writeFileSync(path.join(DIST, 'download/latest/index.html'), html);
 }
 
+// /wa/ — forwards to the support WhatsApp (src/wa.html, standalone: no layout, noindex, not in the sitemap).
+// Its number is the NUMBER constant at the top of that file, copied here into the links that work without JavaScript.
+{
+  const src = fs.readFileSync(path.join(SRC, 'wa.html'), 'utf8');
+  const number = src.match(/^var NUMBER = '(\d{8,15})';/m)?.[1] ?? fail('wa.html: NUMBER must be digits only');
+  const mark = layout.match(/<symbol id="m-datax" (viewBox="[^"]+")>(.*?)<\/symbol>/s) ?? fail('layout.html: symbol m-datax not found');
+  const vars = { NUMBER: number, ASSET_VERSION: assetVersion, MARK: `<svg class="bm" ${mark[1]} aria-hidden="true">${mark[2]}</svg>` };
+  const html = src.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? fail(`wa.html: unknown token ${m}`));
+  fs.mkdirSync(path.join(DIST, 'wa'), { recursive: true });
+  fs.writeFileSync(path.join(DIST, 'wa/index.html'), html);
+}
+
 // /updates/latest.json — read by direct installs rc.3–rc.5 (rc.2 has no update check). Same schema and field types they expect:
 // a `version` newer than theirs shows «يتوفر تحديث Iris <version>» with `notes`, and «تنزيل» opens only dataxmatrix.com links,
 // so `url` and `page` lead to the Store through /download/latest/ and /ar/download/. `size` and `sha256` stay those of the
